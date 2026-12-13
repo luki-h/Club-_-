@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>839T — Sticker Pop Mockup</title>
+		<style>
+			:root {
+				--cream: #fffbea;
+				--ink: #161616;
+				--yellow: #ffd21f;
+				--orange: #f4a950;
+				--blue: #1f6fc5;
+				--green: #7cc85a;
+				--red: #e8483a;
+				--white: #ffffff;
+				font-family: "Trebuchet MS", Arial, sans-serif;
+			}
+
+			* { box-sizing: border-box; }
+			body { margin: 0; color: var(--ink); background: var(--cream); }
+			.shell { width: min(1100px, calc(100% - 32px)); margin: 24px auto 48px; }
+
+			header {
+				display: flex;
+				align-items: center;
+				gap: 22px;
+				padding: 14px 18px;
+				background: var(--white);
+				border: 3px solid var(--ink);
+				border-radius: 20px;
+				box-shadow: 6px 6px 0 var(--ink);
+			}
+
+			.logo { width: 82px; height: 82px; object-fit: contain; }
+			.brand { margin-right: auto; font-size: 1.4rem; font-weight: 900; }
+			nav { display: flex; flex-wrap: wrap; gap: 8px; }
+			.nav-item {
+				padding: 9px 13px;
+				border: 3px solid transparent;
+				border-radius: 10px;
+				font-weight: 800;
+			}
+			.nav-item.active { background: var(--yellow); border-color: var(--ink); }
+
+			.hero {
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				gap: 34px;
+				align-items: center;
+				margin-top: 32px;
+				padding: 38px;
+				background: var(--white);
+				border: 3px solid var(--ink);
+				border-radius: 24px;
+				box-shadow: 9px 9px 0 var(--ink);
+			}
+			.eyebrow { display: inline-block; padding: 4px 10px; background: var(--ink); color: var(--yellow); border-radius: 7px; font-weight: 900; }
+			h1 { margin: 14px 0 8px; font-size: clamp(4rem, 10vw, 7rem); line-height: 0.9; }
+			.hero p { max-width: 520px; font-size: 1.15rem; line-height: 1.6; }
+
+			.placeholder {
+				display: grid;
+				place-items: center;
+				min-height: 230px;
+				padding: 20px;
+				background: repeating-linear-gradient(45deg, #f3f1e8 0 12px, #eae6d7 12px 24px);
+				border: 3px solid var(--ink);
+				border-radius: 16px;
+				font-weight: 900;
+				text-align: center;
+			}
+			.hero .placeholder { background-color: var(--yellow); transform: rotate(2deg); }
+
+			section { margin-top: 44px; }
+			h2 { font-size: 2.2rem; margin: 0 0 18px; }
+			.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+			.card { padding: 16px; border: 3px solid var(--ink); border-radius: 16px; background: var(--white); box-shadow: 5px 5px 0 var(--ink); }
+			.card:nth-child(1) { border-top: 16px solid var(--orange); }
+			.card:nth-child(2) { border-top: 16px solid var(--blue); }
+			.card:nth-child(3) { border-top: 16px solid var(--green); }
+			.card .placeholder { min-height: 140px; margin-bottom: 14px; box-shadow: none; }
+			.line { height: 12px; margin-top: 10px; border-radius: 4px; background: #ded9c8; }
+			.line.short { width: 62%; }
+
+			.team-strip { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; padding: 26px; background: var(--red); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 7px 7px 0 var(--ink); }
+			.team-strip .placeholder { min-height: 160px; background: var(--white); }
+			footer { margin-top: 44px; padding: 32px 18px 18px; text-align: center; background: repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--ink) 12px 24px) top / 100% 14px no-repeat; }
+
+			@media (max-width: 760px) {
+				header { align-items: flex-start; flex-direction: column; }
+				.hero, .cards, .team-strip { grid-template-columns: 1fr; }
+			}
+		</style>
+	</head>
+	<body>
+		<div class="shell">
+			<header>
+				<img class="logo" src="../../public/team-logo.png" alt="Team 839T burger logo" />
+				<div class="brand">TEAM 839T</div>
+				<nav aria-label="Main navigation">
+					<div class="nav-item active" aria-current="page">Home</div>
+					<div class="nav-item">Projects / Robots</div>
+					<div class="nav-item">Contact / Team</div>
+				</nav>
+			</header>
+
+			<main>
+				<section class="hero">
+					<div>
+						<span class="eyebrow">VEX IQ ROBOTICS</span>
+						<h1>839T</h1>
+						<p>One-sentence introduction explaining who Team 839T is, where the team is from, and what it builds.</p>
+					</div>
+					<div class="placeholder">HERO ROBOT / TEAM PHOTO</div>
+				</section>
+
+				<section>
+					<h2>Featured Projects &amp; Robots</h2>
+					<div class="cards">
+						<article class="card"><div class="placeholder">PROJECT IMAGE</div><strong>Robot / Project Name</strong><div class="line"></div><div class="line short"></div></article>
+						<article class="card"><div class="placeholder">PROJECT IMAGE</div><strong>Robot / Project Name</strong><div class="line"></div><div class="line short"></div></article>
+						<article class="card"><div class="placeholder">PROJECT IMAGE</div><strong>Robot / Project Name</strong><div class="line"></div><div class="line short"></div></article>
+					</div>
+				</section>
+
+				<section class="team-strip">
+					<div class="placeholder">TEAM PHOTO</div>
+					<div><h2>Meet Team 839T</h2><p>School, organization, location, and a short description of the students behind the robots.</p></div>
+				</section>
+			</main>
+			<footer><strong>TEAM 839T</strong> · SCHOOL / ORGANIZATION · SHARE AREA</footer>
+		</div>
+	</body>
+</html>

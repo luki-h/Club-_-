@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>839T — Blueprint Mockup</title>
+		<style>
+			:root { --navy:#071b2e; --panel:#0d2942; --cyan:#73e6ff; --blue:#2584d8; --white:#eefbff; font-family: "Courier New", monospace; }
+			* { box-sizing: border-box; }
+			body { margin:0; color:var(--white); background-color:var(--navy); background-image:linear-gradient(rgba(115,230,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(115,230,255,.08) 1px,transparent 1px); background-size:24px 24px; }
+			.page { width:min(1160px,calc(100% - 32px)); margin:20px auto; border:1px solid var(--cyan); background:rgba(7,27,46,.94); }
+			header { display:flex; align-items:center; gap:20px; padding:16px 22px; border-bottom:1px solid var(--cyan); }
+			.logo { width:76px; height:76px; object-fit:contain; filter:drop-shadow(0 0 8px rgba(115,230,255,.45)); }
+			.brand { margin-right:auto; font-size:1.25rem; font-weight:bold; letter-spacing:.12em; }
+			nav { display:flex; flex-wrap:wrap; gap:4px; }
+			.nav-item { padding:9px 12px; border:1px solid transparent; color:#a9cfdd; }
+			.nav-item.active { border-color:var(--cyan); background:rgba(115,230,255,.12); color:var(--cyan); }
+			.hero { display:grid; grid-template-columns:1fr 1fr; gap:42px; padding:54px 34px; border-bottom:1px solid var(--cyan); }
+			.kicker { color:var(--cyan); letter-spacing:.15em; }
+			h1 { margin:8px 0; font-size:clamp(4rem,12vw,8rem); line-height:.9; text-shadow:4px 4px 0 var(--blue); }
+			.hero p { max-width:520px; line-height:1.7; color:#c6e1eb; }
+			.placeholder { display:grid; place-items:center; min-height:260px; padding:18px; color:var(--cyan); border:1px solid var(--cyan); background:repeating-linear-gradient(135deg,rgba(115,230,255,.06) 0 8px,transparent 8px 16px); text-align:center; }
+			section { padding:34px; border-bottom:1px solid rgba(115,230,255,.45); }
+			h2 { margin:0 0 22px; font-size:1.35rem; color:var(--cyan); letter-spacing:.08em; text-transform:uppercase; }
+			.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+			.card { padding:14px; border:1px solid #397491; background:rgba(13,41,66,.86); }
+			.card .placeholder { min-height:145px; margin-bottom:14px; }
+			.card strong { color:var(--cyan); }
+			.line { height:1px; margin-top:13px; background:#397491; }
+			.line.short { width:60%; }
+			.team { display:grid; grid-template-columns:240px 1fr; gap:28px; align-items:center; }
+			.team .placeholder { min-height:175px; }
+			footer { padding:22px; color:#91b5c3; text-align:center; letter-spacing:.08em; }
+			@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero,.cards,.team{grid-template-columns:1fr}}
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<header><img class="logo" src="../../public/team-logo.png" alt="Team 839T burger logo" /><div class="brand">839T // BUILD SYSTEM</div><nav aria-label="Main navigation"><div class="nav-item active" aria-current="page">HOME</div><div class="nav-item">PROJECTS</div><div class="nav-item">CONTACT</div></nav></header>
+			<main>
+				<div class="hero"><div><div class="kicker">VEX_IQ_TEAM_PROFILE</div><h1>839T</h1><p>One-sentence introduction explaining the team, its location, and the robots it engineers.</p></div><div class="placeholder">ROBOT SCHEMATIC / TEAM IMAGE</div></div>
+				<section><h2>01 // Featured Builds</h2><div class="cards"><article class="card"><div class="placeholder">BUILD IMAGE A</div><strong>ROBOT / PROJECT 01</strong><div class="line"></div><div class="line short"></div></article><article class="card"><div class="placeholder">BUILD IMAGE B</div><strong>ROBOT / PROJECT 02</strong><div class="line"></div><div class="line short"></div></article><article class="card"><div class="placeholder">BUILD IMAGE C</div><strong>ROBOT / PROJECT 03</strong><div class="line"></div><div class="line short"></div></article></div></section>
+				<section class="team"><div class="placeholder">TEAM PHOTO</div><div><h2>02 // Team Identity</h2><p>School / organization, location, team members, and ownership information.</p></div></section>
+			</main>
+			<footer>TEAM 839T // SCHOOL_OR_ORGANIZATION // SHARE_LINK</footer>
+		</div>
+	</body>
+</html>

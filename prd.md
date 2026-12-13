@@ -1,13 +1,13 @@
-# GAMES CLUB
+# 839T Team Page
 
 ## Who visits
-Students and friends, probably not parents.
+Students from other vex iq teams
 
 ## What they see 
 1. Home
-2. Projects
-3. Join
-4. more stuff worth adding like donations
+2. Projects/robots
+3. A page with team contact info (for the contact-team page)
+3. more stuff worth adding
 
 ## What counts as success
-A visitor knows what the club is, how to join, and share with there own friends.
+A visitor knows what the club is, how to search around, knows who it belongs to, and share with there own friends.
