@@ -25,7 +25,7 @@ body { min-width: 320px; margin: 0; color: var(--ink); background: var(--cream);
 .brand img { width: 76px; height: 76px; object-fit: contain; }
 .brand strong { font-family: 'Black Ops One', system-ui, sans-serif; font-size: 1.35rem; font-weight: 400; }
 .team-nickname { font-family: 'Caveat', cursive; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; transform: rotate(-3deg); white-space: nowrap; }
-.competition-mark { width: 108px; height: 62px; object-fit: contain; transform: rotate(-2deg); }
+.competition-mark { width: 108px; height: 62px; object-fit: contain; }
 nav { flex-wrap: wrap; gap: 8px; }
 .nav-item { padding: 10px 13px; border: 3px solid transparent; border-radius: 10px; font-size: .94rem; font-weight: 800; white-space: nowrap; }
 .nav-item.active { background: var(--yellow); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }

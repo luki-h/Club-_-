@@ -1,18 +1,15 @@
 ---
-import '../styles/sticker-pop.css';
-
 interface Props {
 	title: string;
-	pageClass: 'home' | 'builds' | 'contact';
 }
 
-const { title, pageClass } = Astro.props;
+const { title } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 const links = [
 	{ href: '/', label: 'Home' },
-	{ href: '/builds', label: 'Projects / Robots' },
-	{ href: '/contact-team', label: 'Contact / Team' },
+	{ href: '/builds', label: 'Builds' },
+	{ href: '/contact-team', label: 'Contact Team' },
 ];
 ---
 
@@ -23,44 +20,93 @@ const links = [
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title} | Caution Tape Robotics</title>
+		<title>{title} | Caution Tape Robotics//////////////</title>
 	</head>
-	<body class={pageClass}>
-		<div class="site-shell">
-			<header class="site-header">
-				<div class="brand-group">
-					<a class="brand" href="/">
-						<img src="/team-logo.png" alt="Tasty Hamburger team logo" />
-						<strong>TEAM 839T</strong>
-					</a>
-					<span class="team-nickname">Tasty Hamburger</span>
-				</div>
-				<div class="nav-group">
-					<img class="competition-mark" src="/level-up-logo.svg" alt="VEX IQ Robotics Competition Level Up" />
-					<nav aria-label="Main navigation">
-						{
-							links.map((link) => (
-								<a class="nav-item" href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
-									{link.label}
-								</a>
-							))
-						}
-					</nav>
-				</div>
-			</header>
+	<body>
+		<header>
+			<a class="team-name" href="/">Caution Tape Robotics</a>
+			<nav aria-label="Main navigation">
+				{
+					links.map((link) => (
+						<a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+							{link.label}
+						</a>
+					))
+				}
+			</nav>
+		</header>
 
-			<main>
-				<slot />
-			</main>
+		<main>
+			<slot />
+		</main>
 
-			<footer>
-				<div class="caution-stripe"></div>
-				<div class="footer-content">
-					<strong>TEAM 839T</strong>
-					<span>CAUTION TAPE ROBOTICS</span>
-					<span>BUILT WITH CURIOSITY</span>
-				</div>
-			</footer>
-		</div>
+		<footer>Team 839T</footer>
 	</body>
 </html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: Arial, sans-serif;
+		color: #171717;
+		background: #fff9e8;
+	}
+
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 1.25rem 5vw;
+		border-bottom: 3px solid #171717;
+		background: #f8a94c;
+	}
+
+	.team-name {
+		color: inherit;
+		font-size: 1.25rem;
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	nav a {
+		padding: 0.55rem 0.8rem;
+		border-radius: 0.5rem;
+		color: inherit;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	nav a:hover,
+	nav a[aria-current='page'] {
+		background: #ffd21f;
+	}
+
+	main {
+		min-height: calc(100vh - 10rem);
+		padding: 4rem 8vw;
+	}
+
+	footer {
+		padding: 1.5rem 5vw;
+		border-top: 3px solid #171717;
+		text-align: center;
+	}
+
+	@media (max-width: 650px) {
+		header {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>
