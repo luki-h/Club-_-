@@ -1,23 +1,66 @@
+---
+import '../styles/sticker-pop.css';
+
+interface Props {
+	title: string;
+	pageClass: 'home' | 'builds' | 'contact';
+}
+
+const { title, pageClass } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/builds', label: 'Projects / Robots' },
+	{ href: '/contact-team', label: 'Contact / Team' },
+];
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title} | Caution Tape Robotics</title>
 	</head>
-	<body>
-		<slot />
+	<body class={pageClass}>
+		<div class="site-shell">
+			<header class="site-header">
+				<div class="brand-group">
+					<a class="brand" href="/">
+						<img src="/team-logo.png" alt="Tasty Hamburger team logo" />
+						<strong>TEAM 839T</strong>
+					</a>
+					<span class="team-nickname">Tasty Hamburger</span>
+				</div>
+				<div class="nav-group">
+					<img class="competition-mark" src="/level-up-logo.svg" alt="VEX IQ Robotics Competition Level Up" />
+					<nav aria-label="Main navigation">
+						{
+							links.map((link) => (
+								<a class="nav-item" href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+									{link.label}
+								</a>
+							))
+						}
+					</nav>
+				</div>
+			</header>
+
+			<main>
+				<slot />
+			</main>
+
+			<footer>
+				<div class="caution-stripe"></div>
+				<div class="footer-content">
+					<strong>TEAM 839T</strong>
+					<span>CAUTION TAPE ROBOTICS</span>
+					<span>BUILT WITH CURIOSITY</span>
+				</div>
+			</footer>
+		</div>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

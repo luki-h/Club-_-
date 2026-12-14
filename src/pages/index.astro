@@ -2,7 +2,31 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-	<h1>Games Club</h1>
-	<p>A place for students and friends to play games, build projects, and have fun together.</p>
+<Layout title="Home" pageClass="home">
+	<section class="hero">
+		<div>
+			<span class="eyebrow">CAUTION TAPE ROBOTICS</span>
+			<h1>839T</h1>
+			<p>We are a student robotics team designing, building, and testing creative VEX IQ robots together.</p>
+			<div class="actions">
+				<a class="button" href="/builds">See our robots</a>
+				<a class="button alt" href="/contact-team">Meet the team</a>
+			</div>
+		</div>
+		<div class="placeholder hero-image">HERO ROBOT / TEAM PHOTO</div>
+	</section>
+
+	<section class="section">
+		<div class="section-title"><span>01</span><h2>Featured Projects &amp; Robots</h2></div>
+		<div class="cards">
+			<article class="card orange"><div class="placeholder">PROJECT IMAGE</div><p class="label">ROBOT 01</p><h3>Robot / Project Name</h3><p>Short description of the robot and what it does.</p></article>
+			<article class="card blue"><div class="placeholder">PROJECT IMAGE</div><p class="label">ROBOT 02</p><h3>Robot / Project Name</h3><p>Short description of the robot and what it does.</p></article>
+			<article class="card green"><div class="placeholder">PROJECT IMAGE</div><p class="label">ROBOT 03</p><h3>Robot / Project Name</h3><p>Short description of the robot and what it does.</p></article>
+		</div>
+	</section>
+
+	<section class="team-strip">
+		<div class="placeholder">TEAM PHOTO</div>
+		<div><span class="eyebrow">THE PEOPLE BEHIND THE ROBOTS</span><h2>Meet Team 839T</h2><p>School, organization, location, and a short description of the students behind the robots.</p></div>
+	</section>
 </Layout>
